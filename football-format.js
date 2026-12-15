@@ -25,9 +25,9 @@ function formatMarket(m, line='auto'){
   }
   return {title,rows,chosen};
 }
-const displayOdds=s=>{if(!s)return '';const [a,b]=s.split('/');return Number(b)===1?a:`${a}-${b}`;};
+const displayOdds=s=>{if(!s)return '';const [a,b]=s.split('/');return Number(b)===1?a:`${a}/${b}`;};
 const safeText=s=>String(s).replace(/[\t\r\n]/g,' ').replace(/^[=+@-]/,"'$&");
 const htmlEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function bestFlags(odds){const f=odds.map(frac);const best=f.filter(Boolean).reduce((b,p)=>!b||p[0]*b[1]>b[0]*p[1]?p:b,null);return f.map(p=>Boolean(p&&best&&p[0]*best[1]===best[0]*p[1]));}
-function makeExport(fixtures){const tsv=[],html=[];const cell=(s,b=false)=>`<td style="mso-number-format:'\\@';${b?'font-weight:bold;':''}">${htmlEscape(s)}</td>`;const row=(a,b=[])=>{tsv.push(a.map(safeText).join('\t'));html.push('<tr>'+a.map((s,i)=>cell(s,b[i])).join('')+'</tr>');};const heading=s=>row([s,...Array(7).fill('')],[true]);const blank=()=>row(Array(8).fill(''));let missing=0;
-  for(const f of fixtures){heading(f.name);for(const m of f.markets){heading(m.title);row(['',...footballBooks],Array(8).fill(true));for(const r of m.rows){missing+=r.odds.filter(x=>!x).length;row([r.name,...r.odds.map(displayOdds)],[false,...bestFlags(r.odds)]);}blank();}blank();}return {tsv:tsv.join('\n'),html:'<html><body><table>'+html.join('')+'</table></body></html>',missing};}
+function makeExport(fixtures){const tsv=[],html=[];const cell=(s,b=false)=>`<td style="mso-number-format:'\\@';${b?'font-weight:bold;':''}">${htmlEscape(s)}</td>`;const row=(a,b=[])=>{tsv.push(a.map(safeText).join('\t'));html.push('<tr>'+a.map((s,i)=>cell(s,b[i])).join('')+'</tr>');};let missing=0;
+  for(const f of fixtures){for(const m of f.markets){row(['Match',...footballBooks],Array(8).fill(true));for(const r of m.rows){missing+=r.odds.filter(x=>!x).length;row([r.name,...r.odds.map(displayOdds)],[false,...bestFlags(r.odds)]);}}}return {tsv:tsv.join('\n'),html:'<html><body><table>'+html.join('')+'</table></body></html>',missing};}

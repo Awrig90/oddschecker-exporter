@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const status=(s,state='')=>{$('status').textContent=s;$('status').dataset.state=state;};
 let fixtures=[],busy=false,exported=null,collected=[];let scanErrors=[],collectionErrors=[];
-const order=['win','goals','btts','combo'];
+const order=['win','combo','goals','btts'];
 const preferred={win:'Match betting',goals:'Total goals',btts:'Both teams to score',combo:'Match result & both teams to score'};
 const run=async(tabId,action,id,frameId)=>{const [r]=await chrome.scripting.executeScript({target:{tabId,...(Number.isInteger(frameId)?{frameIds:[frameId]}:{})},func:footballPage,args:[action,id??null]});if(!r?.result)throw Error('No response from fixture tab');return r.result;};
 async function scanFrames(tabId){

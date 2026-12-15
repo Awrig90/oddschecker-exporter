@@ -1,7 +1,7 @@
 /* Self-contained: Chrome executes this function in the active page. */
 function extractOdds() {
-  const books = [ ['bet365','B3'], ['betfair','FB'], ['BoyleSports','BY'],
-    ['Coral','CE'], ['William Hill','WH'], ['Ladbrokes','LD'], ['Paddy Power','PP'] ];
+  const books = [ ['bet365','B3'], ['Betfair','FB'], ['Boyles','BY'],
+    ['Coral','CE'], ['Hills','WH'], ['Lads','LD'], ['Power','PP'] ];
   const visible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const rows = [...document.querySelectorAll('[data-testid="odds-grid-bet-row"]')].filter(visible);
   if (!rows.length) throw new Error('No visible odds rows found. Open an Oddschecker market and wait for the odds to load.');

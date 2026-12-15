@@ -1,4 +1,4 @@
-Oddschecker Spreadsheet Exporter — 1.2.0 (release candidate)
+Oddschecker Spreadsheet Exporter — 1.2.1
 
 INSTALL / UPDATE
 Extract the ZIP. In Chrome or Edge's extensions page, enable Developer mode
@@ -10,7 +10,7 @@ other open fixture tabs. No other websites are requested. No external APIs.
 
 GOLF
 Open a golf odds grid and click the extension, then Copy spreadsheet data.
-The original golf extraction logic is unchanged.
+Golf bookmaker headings match the football headings.
 
 FOOTBALL
 1. Open the desired fixture pages in separate tabs, The exporter scans Win Markets and Score Betting in the newer layout, or Popular Markets in the legacy layout.
@@ -32,7 +32,10 @@ Total goals: automatic selection compares average absolute implied-probability
 
 Missing prices are blank; failed markets are reported and omitted, not guessed.
 Market grids must have matching counts of selection labels and odds rows.
-Football uses hyphens for fractions and omits /1; golf retains slash fractions.
+Both sports retain slash fractions and omit /1. Football exports contiguous
+market blocks with a repeated Match/bookmaker header and no fixture titles,
+market titles or blank separator rows. The standard market order is match
+betting, match result & BTTS, total goals, BTTS.
 
 TEST STATUS
 Tested with provided saved HTML in Chromium: 25 market discovery, Win Market,
@@ -64,3 +67,7 @@ category and groups remaining markets by category. Original fixture/market
 output order is preserved. The page is left on its last used category rather
 than restoring the initial one. Existing stability waits and odds validation
 are unchanged. UI taglines/eyebrows removed. No new permissions.
+
+1.2.1: Formatting-only update: shared abbreviated bookmaker headers; slash
+fractions; parser-compatible football block order and repeated Match headers.
+Existing formatted-copy best-price highlighting and plain TSV are retained.

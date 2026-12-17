@@ -20,11 +20,21 @@ async function load() {
     if (!tab?.id || !tab.url) throw new Error('Open an Oddschecker market first.');
     const url = new URL(tab.url);
     if (!/^https?:$/.test(url.protocol) || !/(^|\.)oddschecker\.com$/i.test(url.hostname)) throw new Error('Open an Oddschecker market first.');
-    if (url.pathname.startsWith('/football/')) { showStatus('Football page detected. Open the football fixture exporter below.', 'success'); return; }
     const [response] = await chrome.scripting.executeScript({target:{tabId:tab.id},func:extractOdds});
     if (!response?.result) throw new Error('Unable to read odds from this page.');
+    if (response.result.error) {
+      const isFootball = /^\/football(?:\/|$)/i.test(url.pathname);
+      const needsFixtureExporter = ['no-grid','multiple-grids'].includes(response.result.code);
+      if (isFootball && needsFixtureExporter && /-v(?:s)?-/i.test(url.pathname)) {
+        showStatus('Football fixture detected. Open the fixture exporter below.', 'success');
+        return;
+      }
+      const fixtureHint = isFootball && needsFixtureExporter
+        ? ' For match markets, use the football fixture exporter below.' : '';
+      throw new Error(response.result.error + fixtureHint);
+    }
     data = response.result;
-    showStatus(`${data.rows.length} players · ${data.found}/7 bookmakers detected`, 'success');
+    showStatus(`${data.rows.length} selections · ${data.found}/7 bookmakers detected`, 'success');
     const warnings = [];
     if (data.absent.length) warnings.push('Bookmaker columns not found: ' + data.absent.join(', ') + '.');
     if (data.blankCount) warnings.push(`${data.blankCount} missing prices will be copied as blank cells.`);
@@ -35,7 +45,7 @@ async function load() {
 }
 copy.addEventListener('click', async () => {
   if (!data) return;
-  try { await navigator.clipboard.writeText(data.tsv); copy.textContent = 'Copied! Paste into spreadsheet'; showStatus(`${data.rows.length} players copied (plus header)`, 'success'); }
+  try { await navigator.clipboard.writeText(data.tsv); copy.textContent = 'Copied! Paste into spreadsheet'; showStatus(`${data.rows.length} selections copied (plus header)`, 'success'); }
   catch (e) { showStatus('Clipboard copy failed. Please try again.', 'error'); }
 });
 refresh.addEventListener('click', load);

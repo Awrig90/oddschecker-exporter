@@ -1,4 +1,4 @@
-Oddschecker Spreadsheet Exporter — 1.2.1
+Oddschecker Spreadsheet Exporter — 1.2.2
 
 INSTALL / UPDATE
 Extract the ZIP. In Chrome or Edge's extensions page, enable Developer mode
@@ -8,9 +8,14 @@ click Reload on the extension card, or remove the old copy and load this one.
 The extension now requests access to oddschecker.com (HTTPS) so it can read
 other open fixture tabs. No other websites are requested. No external APIs.
 
-GOLF
-Open a golf odds grid and click the extension, then Copy spreadsheet data.
-Golf bookmaker headings match the football headings.
+SINGLE-MARKET EXPORT (GOLF, FOOTBALL OUTRIGHTS, HORSE RACING)
+Open a single comparison market and click the extension, then Copy spreadsheet
+data. Both the newer row-based layout and the legacy eventTable layout are
+supported. The standard exporter works on football pages, too; the separate
+football fixture exporter remains available. Multiple visible grids are rejected
+to prevent mixing markets. The Player column and seven bookmaker headings are
+unchanged across all single-market sports. Legacy SP and recognised unavailable
+markers are exported as blanks, not prices; unexpected prices stop the export.
 
 FOOTBALL
 1. Open the desired fixture pages in separate tabs, The exporter scans Win Markets and Score Betting in the newer layout, or Popular Markets in the legacy layout.
@@ -71,3 +76,14 @@ are unchanged. UI taglines/eyebrows removed. No new permissions.
 1.2.1: Formatting-only update: shared abbreviated bookmaker headers; slash
 fractions; parser-compatible football block order and repeated Match headers.
 Existing formatted-copy best-price highlighting and plain TSV are retained.
+
+1.2.2: The standard export is no longer blocked on football URLs. It reads
+single-market grids for outrights and legacy eventTable tables for horse racing,
+using data-bname and the current data-o values keyed by data-bk. Betfair remains
+the sportsbook (FB), not exchange (BF). No changes to fixture extraction,
+fixture formatting, or extension permissions.
+Validation: compared all 56 prices from the supplied legacy horse-racing HTML
+against the expected output, compared the supplied modern golf row against the
+previous version, and tested simulated football outright/fixture popup routing
+and missing/invalid prices. These were offline DOM-adapter tests, not live
+Oddschecker or Chrome clipboard tests.
